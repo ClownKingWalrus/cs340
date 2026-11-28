@@ -8,6 +8,8 @@
 #include <QtSql/QSqlError>
 #include <QtSql/QSqlQuery>
 #include <qdatetime.h>
+#include <QRandomGenerator>
+#include <QVariant>
 
 #include <QDebug>
 
@@ -221,4 +223,119 @@ public:
 
         return false; //assuming somthing failed we will return false
     }
+
+    /******************************************************************************************************
+         * @brief validates the users login info
+         * @details once called a sql check is peformed user and pass, then it sets sessionID for session
+         * @return void
+         ******************************************************************************************************/
+    /******************************************************************************************************
+ * @brief validates the users login info
+ * @details once called a sql check is performed on email and pass, then it sets sessionID for session
+ * @return bool
+ ******************************************************************************************************/
+    static bool Login(std::string Email, std::string UserPassword) {
+
+        try {
+
+            //create the query
+            QSqlDatabase db = Utils::GetConn();
+            QSqlQuery query(db);
+
+            if (Email.size() <= 0) {
+                return false;
+            }
+
+            if (UserPassword.size() <= 0) {
+                return false;
+            }
+
+            //get the users salt
+            query.prepare("SELECT salt FROM public.\"User\" WHERE LOWER(email) = LOWER(?)");
+            query.bindValue(0, QString::fromStdString(Email));
+
+            if (!query.exec()) {
+                Utils::PrintSqlError(query.lastError());
+                return false;
+            }
+
+            std::string salt;
+
+            if (query.next()) {
+                salt = query.value(0).toString().toStdString();
+            } else {
+                return false;
+            }
+
+            query.finish();
+
+            //hash the users password with the salt
+            std::string hashedPass = picosha2::hash256_hex_string((UserPassword+salt));
+            UserPassword.clear(); //clears the password string
+
+            //check if the email and password match
+            query.prepare("SELECT userid FROM public.\"User\" "
+                          "WHERE LOWER(email) = LOWER(?) AND password = ?");
+
+            query.bindValue(0, QString::fromStdString(Email));
+            query.bindValue(1, QString::fromStdString(hashedPass));
+
+            if (!query.exec()) {
+                Utils::PrintSqlError(query.lastError());
+                return false;
+            }
+
+            hashedPass.clear();
+
+            bool foundMatch = false;
+            QVariant userID;
+
+            if (query.next()) {
+                userID = query.value(0);
+                foundMatch = true;
+            }
+
+            query.finish();
+
+            if (foundMatch) { //create a session token
+
+                std::string token;
+
+                //generate a random session token
+                for (int i = 0; i < 8; i++) {
+                    token += std::to_string(QRandomGenerator::system()->generate());
+                    token += ":";
+                }
+
+                token = picosha2::hash256_hex_string(token);
+
+                //update the users session token
+                query.prepare("UPDATE public.\"User\" SET sessiontoken = ? "
+                              "WHERE userid = ?");
+
+                query.bindValue(0, QString::fromStdString(token));
+                query.bindValue(1, userID);
+
+                if (!query.exec()) {
+                    Utils::PrintSqlError(query.lastError());
+                    return false;
+                }
+
+                if (query.numRowsAffected() != 1) {
+                    return false;
+                }
+
+                sessionID = token;
+
+                return true;
+            }
+
+        }
+        catch (const std::exception& e) {
+            std::cerr << "C++ error: " << e.what() << std::endl;
+        }
+
+        return false;
+    }
+
 }; //End of class Utils

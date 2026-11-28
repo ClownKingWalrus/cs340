@@ -6,6 +6,7 @@
 namespace Ui {
 class SignUp;
 }
+class Login;
 
 class SignUp : public QMainWindow
 {
@@ -19,11 +20,14 @@ public:
     Ui::SignUp *ui;
 private:
     bool over18 = false;
+    Login* loginWindow = nullptr;
 
 private slots:
     void on_YesButton_clicked();
     void on_NoButton_clicked();
     void on_SignUp2_clicked();
+
+    void on_Login2_clicked();
 
 protected:
     void resizeEvent(QResizeEvent* event) override;

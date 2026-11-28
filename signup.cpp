@@ -4,6 +4,7 @@
 #include <QRegularExpression>
 #include <QMessageBox>
 #include <qevent.h>
+#include "login.h"
 
 SignUp::SignUp(QWidget *parent)
     : QMainWindow(parent)
@@ -116,3 +117,16 @@ void SignUp::resizeEvent(QResizeEvent* event) {
     int newWidth = newSize.width();
     int newHeight = newSize.height();
 }
+
+void SignUp::on_Login2_clicked()
+{
+    if (loginWindow == nullptr)
+    {
+        loginWindow = new Login(this);
+    }
+
+    loginWindow->move(this->pos());
+    loginWindow->show();
+    this->hide();
+}
+
