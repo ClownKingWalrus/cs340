@@ -51,6 +51,9 @@ void Login::on_pushButtonLogin_clicked()
             mainWindow->setWindowFlag(Qt::Window, true);
         }
 
+        //load the users emails
+        mainWindow->LoadEmails();
+
         mainWindow->move(this->pos());
         mainWindow->show();
         this->hide();

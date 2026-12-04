@@ -316,6 +316,32 @@ QTextBrowser#EmailContent {
 
 QTextBrowser#EmailContent:focus {
     border-color: #334155;
+}
+
+QListWidget#EmailList {
+    background-color: #172033;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+QListWidget#EmailList::item {
+    background-color: #1E293B;
+    color: #F1F5F9;
+    padding: 12px;
+    margin: 3px;
+    border-radius: 5px;
+    border-bottom: 1px solid #334155;
+}
+
+QListWidget#EmailList::item:hover {
+    background-color: #334155;
+}
+
+QListWidget#EmailList::item:selected {
+    background-color: #2563EB;
+    color: white;
 }</string>
   </property>
   <widget class="QWidget" name="centralwidget">
@@ -407,7 +433,7 @@ QTextBrowser#EmailContent:focus {
          <number>0</number>
         </property>
         <item>
-         <widget class="QListWidget" name="listWidget">
+         <widget class="QListWidget" name="EmailList">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Fixed" vsizetype="Expanding">
             <horstretch>0</horstretch>

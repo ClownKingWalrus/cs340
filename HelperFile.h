@@ -19,9 +19,10 @@
 class Utils {
 private:
     static inline const QString connectionName = "QPSQL";
-    inline static std::string sessionID = "";
 
 public:
+    inline static int currentUserID = -1;
+    inline static std::string sessionID = "";
     static bool InitSql() {
         std::string pgHostName;
         std::string pgPort;
@@ -327,9 +328,105 @@ public:
                 }
 
                 sessionID = token;
+                currentUserID = userID.toInt();
 
                 return true;
             }
+
+        }
+        catch (const std::exception& e) {
+            std::cerr << "C++ error: " << e.what() << std::endl;
+        }
+
+        return false;
+    }
+
+    static bool SendEmail(std::string Email, std::string Subject, std::string Body) {
+
+        try {
+
+            //create the query
+            QSqlDatabase db = Utils::GetConn();
+            QSqlQuery query(db);
+
+            if (Email.empty() || Body.empty() || Utils::currentUserID <= 0) {
+                return false;
+            }
+
+            //get the recipients userid
+            query.prepare("SELECT userid FROM public.\"User\" "
+                          "WHERE LOWER(email) = LOWER(?)");
+
+            query.bindValue(0, QString::fromStdString(Email));
+
+            if (!query.exec()) {
+                Utils::PrintSqlError(query.lastError());
+                return false;
+            }
+
+            int receiverID;
+
+            if (query.next()) {
+                receiverID = query.value(0).toInt();
+            } else {
+                return false;
+            }
+
+            query.finish();
+
+            //start the transaction
+            if (!db.transaction()) {
+                Utils::PrintSqlError(db.lastError());
+                return false;
+            }
+
+            //create the message
+            query.prepare("INSERT INTO public.messages (userid, subject, message) "
+                          "VALUES (?, ?, ?) RETURNING messageid");
+
+            query.bindValue(0, Utils::currentUserID);
+            query.bindValue(1, QString::fromStdString(Subject));
+            query.bindValue(2, QString::fromStdString(Body));
+
+            if (!query.exec()) {
+                Utils::PrintSqlError(query.lastError());
+                db.rollback();
+                return false;
+            }
+
+            int messageID;
+
+            if (query.next()) {
+                messageID = query.value(0).toInt();
+            } else {
+                query.finish();
+                db.rollback();
+                return false;
+            }
+
+            query.finish();
+
+            //insert the recipient into the join table
+            query.prepare("INSERT INTO public.messagesrecieved "
+                          "(messageid, receiverid) VALUES (?, ?)");
+
+            query.bindValue(0, messageID);
+            query.bindValue(1, receiverID);
+
+            if (!query.exec()) {
+                Utils::PrintSqlError(query.lastError());
+                db.rollback();
+                return false;
+            }
+
+            //commit the transaction
+            if (!db.commit()) {
+                Utils::PrintSqlError(db.lastError());
+                db.rollback();
+                return false;
+            }
+
+            return true;
 
         }
         catch (const std::exception& e) {

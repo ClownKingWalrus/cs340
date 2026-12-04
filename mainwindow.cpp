@@ -4,14 +4,25 @@
 #include <iostream>
 #include <QMessageBox>
 #include <QPixmap>
+#include <QDialog>
+#include <QLineEdit>
+#include <QTextEdit>
+#include <QFormLayout>
+#include <QVBoxLayout>
+#include <QDialogButtonBox>
+#include <QMessageBox>
+#include "HelperFile.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+
+    ResetEmailContent();
     /////////////////////////////////////////
 
+    //for when inital login happens
     ui->EmailContent->setHtml(
         "<div align='center' style='color: #64748B;'>"
         "<br><br><br><br>"
@@ -19,45 +30,6 @@ MainWindow::MainWindow(QWidget *parent)
         "<p>Select an email to read its contents.</p>"
         "</div>"
         );
-
-
-    /////////////////////////////////////////
-
-
-    //Loads the DatabaseHandler and loads emails. The limit is 5. Once the database is fully completed, we can expand the limit.
-    DatabaseHandler dbHandler;
-    QList<Email> emails = dbHandler.loadEmails(5);
-
-    std::cout << "Loaded Emails:\n";
-    //For every email, print the ID, From, Subject, Body, and To values.
-    for (int i = 0; i < emails.size(); ++i) {
-        const Email &email = emails[i];
-        std::cout << "ID: " << email.messageId << "\n";
-        std::cout << "From: " << email.senderUsername.toStdString() << " (ID: " << email.senderId << ")\n";
-        //If the subject is NOT empty, print the value. Else, print Null.
-        if (email.subject.size() != 0) {
-            std::cout << "Subject: " << email.subject.toStdString() << "\n";
-        }
-        else {
-            std::cout << "Subject: Null\n";
-        }
-        std::cout << "Body: " << email.body.toStdString() << "\n";
-        std::cout << "To: ";
-        if (email.recipients.size() != 0) {
-            //For all the recipients of an email, print them and their ID.
-            for (int j = 0; j < email.recipients.size(); ++j) {
-                std::cout << email.recipients[j].username.toStdString() << " (ID: " << email.recipients[i].id << ")";
-                if (j < email.recipients.size() - 1) {
-                    std::cout << ", ";
-                }
-            }
-        }
-        else {
-            std::cout << "Null";
-        }
-        std::cout << "\n";
-        std::cout << std::endl;
-    }
 }
 
 MainWindow::~MainWindow()
@@ -91,7 +63,7 @@ void MainWindow::on_File_Button_pressed()
 
     connect(newEmailAct, &QAction::triggered, this, [=]() {
         // put the new email code here
-        QMessageBox::information(this, "Outview", "Creating a new email template...");
+        CreateEmail();
     });
 
     connect(saveDraftAct, &QAction::triggered, this, [=]() {
@@ -109,10 +81,177 @@ void MainWindow::on_File_Button_pressed()
         // put the light mode code here
     });
 
-
-\
-
-
     // this will hopefully put the menu at the bottom left of the button
     myMenu.exec(ui->File_Button->mapToGlobal(QPoint(0, ui->File_Button->height())));
+}
+
+/******************************************************************************************************
+ * @brief loads the users emails
+ * @details retrieves emails from the database and populates the email list
+ * @return void
+ ******************************************************************************************************/
+void MainWindow::LoadEmails()
+{
+    //clear the previous emails
+    ui->EmailList->clear();
+    emails.clear();
+
+    ResetEmailContent();
+
+    //load the emails from the database
+    DatabaseHandler dbHandler;
+    emails = dbHandler.loadEmails(10);
+
+    //populate the email list
+    for (int i = 0; i < emails.size(); ++i) {
+
+        const Email &email = emails[i];
+
+        QString subject = email.subject;
+
+        if (subject.isEmpty()) {
+            subject = "(No Subject)";
+        }
+
+        QString displayText = email.senderUsername + "\n" + subject;
+
+        ui->EmailList->addItem(displayText);
+    }
+
+    std::cout << "Loaded Emails: " << emails.size() << "\n";
+}
+
+/******************************************************************************************************
+ * @brief displays the selected email
+ * @details formats the email information and displays it in the email content browser
+ * @return void
+ ******************************************************************************************************/
+void MainWindow::DisplayEmail(const Email &email)
+{
+    QString content;
+
+    //display the subject
+    content += "<h1>" + email.subject.toHtmlEscaped() + "</h1>";
+
+    //display the sender
+    content += "<p><b>From:</b> ";
+    content += email.senderUsername.toHtmlEscaped();
+    content += "</p>";
+
+    //display the recipients
+    content += "<p><b>To:</b> ";
+
+    for (int i = 0; i < email.recipients.size(); ++i) {
+
+        content += email.recipients[i].username.toHtmlEscaped();
+
+        if (i < email.recipients.size() - 1) {
+            content += ", ";
+        }
+    }
+
+    content += "</p>";
+    content += "<hr>";
+
+    //display the email body
+    content += "<p style='white-space: pre-wrap;'>";
+    content += email.body.toHtmlEscaped();
+    content += "</p>";
+
+    ui->EmailContent->setHtml(content);
+}
+
+void MainWindow::on_EmailList_currentRowChanged(int row)
+{
+    //make sure the selected email exists
+    if (row < 0 || row >= emails.size()) {
+        ResetEmailContent();
+        return;
+    }
+
+    DisplayEmail(emails[row]);
+}
+
+void MainWindow::ResetEmailContent()
+{
+    ui->EmailContent->setHtml(
+        "<div align='center' style='color: #64748B;'>"
+        "<br><br><br><br>"
+        "<h2>No email selected</h2>"
+        "<p>Select an email to read its contents.</p>"
+        "</div>"
+        );
+}
+
+/******************************************************************************************************
+ * @brief creates a new email window
+ * @details allows the user to create and send an email to another user
+ * @return void
+ ******************************************************************************************************/
+void MainWindow::CreateEmail()
+{
+    QDialog dialog(this);
+    dialog.setWindowTitle("New Email");
+    dialog.resize(600, 400);
+
+    //create the email fields
+    QLineEdit* recipient = new QLineEdit(&dialog);
+    QLineEdit* subject = new QLineEdit(&dialog);
+    QTextEdit* body = new QTextEdit(&dialog);
+
+    recipient->setPlaceholderText("Recipient email address");
+    subject->setPlaceholderText("Email subject");
+    body->setPlaceholderText("Write your message here...");
+
+    //create the form layout
+    QFormLayout* form = new QFormLayout();
+    form->addRow("To:", recipient);
+    form->addRow("Subject:", subject);
+
+    //create the buttons
+    QDialogButtonBox* buttons = new QDialogButtonBox(
+        QDialogButtonBox::Ok | QDialogButtonBox::Cancel,
+        &dialog
+        );
+
+    buttons->button(QDialogButtonBox::Ok)->setText("Send");
+
+    //create the main layout
+    QVBoxLayout* layout = new QVBoxLayout(&dialog);
+    layout->addLayout(form);
+    layout->addWidget(body);
+    layout->addWidget(buttons);
+
+    //cancel the email
+    connect(buttons, &QDialogButtonBox::rejected,
+            &dialog, &QDialog::reject);
+
+    //send the email
+    connect(buttons, &QDialogButtonBox::accepted, &dialog, [&]() {
+
+        std::string Email = recipient->text().trimmed().toStdString();
+        std::string Subject = subject->text().toStdString();
+        std::string Body = body->toPlainText().toStdString();
+
+        if (Email.empty() || Body.empty()) {
+            QMessageBox::warning(&dialog, "OutView",
+                                 "Recipient and message are required.");
+            return;
+        }
+
+        if (Utils::SendEmail(Email, Subject, Body)) {
+
+            QMessageBox::information(&dialog, "OutView",
+                                     "Email sent successfully.");
+
+            dialog.accept();
+
+        } else {
+
+            QMessageBox::warning(&dialog, "OutView",
+                                 "Failed to send email.");
+        }
+    });
+
+    dialog.exec();
 }

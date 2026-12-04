@@ -1,4 +1,5 @@
 #include "databasehandler.h"
+#include "HelperFile.h"
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QVariant>
@@ -8,7 +9,10 @@ DatabaseHandler::DatabaseHandler() {}
 
 QList<Email> DatabaseHandler::loadEmails(int limit) {
     QList<Email> emails;
-    QSqlQuery query;
+
+    //create the query
+    QSqlDatabase db = Utils::GetConn();
+    QSqlQuery query(db);
 
     // Uses QSqlQuery to select all emails.
     query.prepare(R"(
@@ -54,18 +58,24 @@ QList<Email> DatabaseHandler::loadEmails(int limit) {
         if (!recipients.isEmpty()) {
             //recipientPairs gathers all the recipients and splits them with a comma for readability.
             const QStringList recipientPairs = recipients.split(',');
-            //For every pair (looking at memory) in recipientPairs, it will split the ID and name from each other to add to the email public variable recipients.
+
             for (int i = 0; i < recipientPairs.size(); i++) {
+
                 const QString &pair = recipientPairs[i];
                 const QStringList parts = pair.split(':');
+
                 if (parts.size() == 2) {
-                    email.recipients.append({ parts[0].toInt(), parts[1] });
+                    email.recipients.append({
+                        parts[0].toInt(), parts[1]
+                    });
                 }
             }
         }
-        //Appends all emails.
+
+        //append the email
         emails.append(email);
     }
+
 
     return emails;
 }
