@@ -13,17 +13,100 @@
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget {
+    background-color: #111827;
+    color: #F1F5F9;
+    font-family: &quot;Segoe UI&quot;;
+}
+
+/* Labels */
+
+QLabel#UsernameLabel,
+QLabel#PasswordLabel {
+    font-size: 32px;
+    font-weight: 600;
+    color: #F1F5F9;
+    background-color: transparent;
+}
+
+/* Input fields */
+
+QLineEdit#UsernameLineEdit,
+QLineEdit#PasswordLineEdit {
+    background-color: #1E293B;
+    color: #F1F5F9;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 20px;
+    selection-background-color: #2563EB;
+}
+
+QLineEdit:hover {
+    border-color: #64748B;
+}
+
+QLineEdit:focus {
+    border-color: #3B82F6;
+}
+
+/* Back button */
+
+QPushButton#pushButtonBack {
+    background-color: #334155;
+    color: #F1F5F9;
+    border: none;
+    border-radius: 10px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+QPushButton#pushButtonBack:hover {
+    background-color: #475569;
+}
+
+QPushButton#pushButtonBack:pressed {
+    background-color: #1E293B;
+}
+
+/* Login button */
+
+QPushButton#pushButtonLogin {
+    background-color: #2563EB;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+QPushButton#pushButtonLogin:hover {
+    background-color: #3B82F6;
+}
+
+QPushButton#pushButtonLogin:pressed {
+    background-color: #1D4ED8;
+}
+
+QPushButton#pushButtonLogin:disabled {
+    background-color: #475569;
+    color: #94A3B8;
+}</string>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
-    <item>
-     <widget class="QLabel" name="UsernameLabe">
+    <item alignment="Qt::AlignmentFlag::AlignHCenter">
+     <widget class="QLabel" name="UsernameLabel">
       <property name="font">
        <font>
-        <pointsize>36</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>-1</pointsize>
+        <fontweight>DemiBold</fontweight>
        </font>
       </property>
       <property name="text">
-       <string>Username</string>
+       <string>Email Address</string>
       </property>
      </widget>
     </item>
@@ -31,16 +114,19 @@
      <widget class="QLineEdit" name="UsernameLineEdit">
       <property name="font">
        <font>
-        <pointsize>20</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>-1</pointsize>
        </font>
       </property>
      </widget>
     </item>
-    <item>
+    <item alignment="Qt::AlignmentFlag::AlignHCenter">
      <widget class="QLabel" name="PasswordLabel">
       <property name="font">
        <font>
-        <pointsize>36</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>-1</pointsize>
+        <fontweight>DemiBold</fontweight>
        </font>
       </property>
       <property name="text">
@@ -52,7 +138,8 @@
      <widget class="QLineEdit" name="PasswordLineEdit">
       <property name="font">
        <font>
-        <pointsize>20</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>-1</pointsize>
        </font>
       </property>
      </widget>
@@ -67,6 +154,13 @@
           <verstretch>0</verstretch>
          </sizepolicy>
         </property>
+        <property name="font">
+         <font>
+          <family>Segoe UI</family>
+          <pointsize>-1</pointsize>
+          <fontweight>DemiBold</fontweight>
+         </font>
+        </property>
         <property name="text">
          <string>Back</string>
         </property>
@@ -80,6 +174,13 @@
           <verstretch>0</verstretch>
          </sizepolicy>
         </property>
+        <property name="font">
+         <font>
+          <family>Segoe UI</family>
+          <pointsize>-1</pointsize>
+          <fontweight>DemiBold</fontweight>
+         </font>
+        </property>
         <property name="text">
          <string>Login</string>
         </property>
@@ -88,16 +189,6 @@
      </layout>
     </item>
    </layout>
-  </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>800</width>
-     <height>21</height>
-    </rect>
-   </property>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>

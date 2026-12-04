@@ -2,20 +2,19 @@
 #define LOGIN_H
 
 #include <QMainWindow>
-#include "signup.h"
-
 namespace Ui {
 class Login;
 }
 class SignUp;
+class MainWindow;
 
 class Login : public QMainWindow
 {
     Q_OBJECT
-    explicit Login(SignUp* signupWindow);
-
 public:
-    explicit Login(QWidget *parent = nullptr);
+
+    explicit Login(SignUp* signupWindow);
+    // explicit Login(QWidget *parent = nullptr);
     ~Login();
 
 private slots:
@@ -27,6 +26,7 @@ private slots:
 private:
     Ui::Login *ui;
     SignUp* signupWindow;
+    MainWindow* mainWindow = nullptr;
 };
 
 #endif // LOGIN_H

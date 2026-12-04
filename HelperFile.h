@@ -19,6 +19,7 @@
 class Utils {
 private:
     static inline const QString connectionName = "QPSQL";
+    inline static std::string sessionID = "";
 
 public:
     static bool InitSql() {
@@ -237,7 +238,6 @@ public:
     static bool Login(std::string Email, std::string UserPassword) {
 
         try {
-
             //create the query
             QSqlDatabase db = Utils::GetConn();
             QSqlQuery query(db);
@@ -262,17 +262,18 @@ public:
             std::string salt;
 
             if (query.next()) {
-                salt = query.value(0).toString().toStdString();
+                salt = query.value(0).toString().trimmed().toStdString();
             } else {
                 return false;
             }
 
             query.finish();
 
+
+
             //hash the users password with the salt
             std::string hashedPass = picosha2::hash256_hex_string((UserPassword+salt));
             UserPassword.clear(); //clears the password string
-
             //check if the email and password match
             query.prepare("SELECT userid FROM public.\"User\" "
                           "WHERE LOWER(email) = LOWER(?) AND password = ?");

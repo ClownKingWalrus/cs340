@@ -2,6 +2,8 @@
 #include "ui_login.h"
 #include <QMessageBox>
 #include "HelperFile.h"
+#include "signup.h"
+#include "mainwindow.h"
 
 Login::Login(SignUp* signupWindow)
     : QMainWindow(signupWindow),
@@ -9,7 +11,6 @@ Login::Login(SignUp* signupWindow)
     signupWindow(signupWindow)
 {
     ui->setupUi(this);
-
     this->setWindowFlag(Qt::Window, true);
 
     ui->UsernameLineEdit->setPlaceholderText("Enter username");
@@ -44,7 +45,15 @@ void Login::on_pushButtonLogin_clicked()
 
         ui->PasswordLineEdit->clear();
 
-        //TODO: open the main application window
+        //create the main window if it does not exist
+        if (mainWindow == nullptr) {
+            mainWindow = new MainWindow(this);
+            mainWindow->setWindowFlag(Qt::Window, true);
+        }
+
+        mainWindow->move(this->pos());
+        mainWindow->show();
+        this->hide();
 
     } else {
 

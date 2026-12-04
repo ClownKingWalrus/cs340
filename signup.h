@@ -11,8 +11,8 @@ class Login;
 class SignUp : public QMainWindow
 {
     Q_OBJECT
-
 public:
+
     explicit SignUp(QWidget *parent = nullptr);
     ~SignUp();
 

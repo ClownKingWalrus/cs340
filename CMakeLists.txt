@@ -75,6 +75,12 @@ install(TARGETS 340_Outlook
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
+qt_add_resources(340_Outlook "resources"
+    PREFIX "/"
+    FILES
+        resources/img/Cold_Camper.png
+)
+
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(340_Outlook)
 endif()
