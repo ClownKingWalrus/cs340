@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui version="4.0">
+  <class>Login</class>
+  <widget class="QMainWindow" name="Login">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>640</width>
+        <height>490</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>OutView · Log In</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QVBoxLayout" name="outerLayout">
+        <item>
+          <spacer name="topSpace">
+            <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint">
+              <size>
+                <width>16</width>
+                <height>16</height>
+              </size>
+            </property>
+          </spacer>
+        </item>
+        <item>
+          <layout class="QHBoxLayout" name="centerLayout" stretch="0,1,0">
+            <item>
+              <spacer name="leftSpace">
+                <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                </property>
+                <property name="sizeHint">
+                  <size>
+                    <width>0</width>
+                    <height>0</height>
+                  </size>
+                </property>
+              </spacer>
+            </item>
+            <item>
+              <widget class="QWidget" name="accountCard">
+                <property name="minimumSize">
+                  <size>
+                    <width>340</width>
+                    <height>0</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>760</width>
+                    <height>16777215</height>
+                  </size>
+                </property>
+                <layout class="QVBoxLayout" name="cardLayout">
+                  <property name="leftMargin">
+                    <number>24</number>
+                  </property>
+                  <property name="topMargin">
+                    <number>24</number>
+                  </property>
+                  <property name="rightMargin">
+                    <number>24</number>
+                  </property>
+                  <property name="bottomMargin">
+                    <number>24</number>
+                  </property>
+                  <property name="spacing">
+                    <number>10</number>
+                  </property>
+                  <item>
+                    <widget class="QLabel" name="accountTitle">
+                      <property name="text">
+                        <string>Log in to OutView</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="UsernameLabel">
+                      <property name="text">
+                        <string>Email address</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLineEdit" name="UsernameLineEdit"></widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="PasswordLabel">
+                      <property name="text">
+                        <string>Password</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLineEdit" name="PasswordLineEdit"></widget>
+                  </item>
+                  <item>
+                    <layout class="QHBoxLayout" name="loginButtons">
+                      <item>
+                        <widget class="QPushButton" name="pushButtonBack">
+                          <property name="text">
+                            <string>Back</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QPushButton" name="pushButtonLogin">
+                          <property name="text">
+                            <string>Log In</string>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </item>
+                </layout>
+              </widget>
+            </item>
+            <item>
+              <spacer name="rightSpace">
+                <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                </property>
+                <property name="sizeHint">
+                  <size>
+                    <width>0</width>
+                    <height>0</height>
+                  </size>
+                </property>
+              </spacer>
+            </item>
+          </layout>
+        </item>
+        <item>
+          <spacer name="bottomSpace">
+            <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint">
+              <size>
+                <width>16</width>
+                <height>16</height>
+              </size>
+            </property>
+          </spacer>
+        </item>
+      </layout>
+    </widget>
+  </widget>
+  <resources />
+  <connections />
+</ui>

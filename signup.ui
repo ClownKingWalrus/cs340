@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui version="4.0">
+  <class>SignUp</class>
+  <widget class="QMainWindow" name="SignUp">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>640</width>
+        <height>560</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>OutView · Sign Up</string>
+    </property>
+    <property name="styleSheet">
+      <string notr="true">QWidget {
+    background-color: rgb(25, 21, 31);
+    color: rgb(248, 237, 247);
+    font-family: "Segoe UI";
+    font-size: 14px;
+}
+QWidget#accountCard {
+    background-color: rgb(42, 32, 51);
+    border: 1px solid rgb(68, 54, 78);
+    border-radius: 12px;
+}
+QLabel {
+    background-color: transparent;
+    color: rgb(232, 219, 235);
+}
+QLabel#accountTitle {
+    font-size: 29px;
+    font-weight: 600;
+    color: rgb(121, 216, 192);
+}
+QLineEdit, QPushButton {
+    background-color: rgb(33, 26, 41);
+    border: 1px solid rgb(98, 76, 112);
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+QLineEdit:focus, QPushButton:focus {
+    border-color: rgb(121, 216, 192);
+}
+QLineEdit {
+    selection-background-color: rgb(39, 99, 92);
+}
+QPushButton:hover {
+    background-color: rgb(68, 54, 78);
+}
+QPushButton:checked, QPushButton#SignUp2, QPushButton#pushButtonLogin {
+    background-color: rgb(39, 99, 92);
+    color: white;
+}
+QPushButton:checked:hover, QPushButton#SignUp2:hover, QPushButton#pushButtonLogin:hover {
+    background-color: rgb(50, 118, 108);
+}</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QVBoxLayout" name="outerLayout">
+        <item>
+          <spacer name="topSpace">
+            <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint">
+              <size>
+                <width>16</width>
+                <height>16</height>
+              </size>
+            </property>
+          </spacer>
+        </item>
+        <item>
+          <layout class="QHBoxLayout" name="centerLayout" stretch="0,1,0">
+            <item>
+              <spacer name="leftSpace">
+                <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                </property>
+                <property name="sizeHint">
+                  <size>
+                    <width>0</width>
+                    <height>0</height>
+                  </size>
+                </property>
+              </spacer>
+            </item>
+            <item>
+              <widget class="QWidget" name="accountCard">
+                <property name="minimumSize">
+                  <size>
+                    <width>340</width>
+                    <height>0</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>760</width>
+                    <height>16777215</height>
+                  </size>
+                </property>
+                <layout class="QVBoxLayout" name="cardLayout">
+                  <property name="leftMargin">
+                    <number>24</number>
+                  </property>
+                  <property name="topMargin">
+                    <number>24</number>
+                  </property>
+                  <property name="rightMargin">
+                    <number>24</number>
+                  </property>
+                  <property name="bottomMargin">
+                    <number>24</number>
+                  </property>
+                  <property name="spacing">
+                    <number>10</number>
+                  </property>
+                  <item>
+                    <widget class="QLabel" name="accountTitle">
+                      <property name="text">
+                        <string>Create your account</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="label_2">
+                      <property name="text">
+                        <string>Username</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLineEdit" name="lineEditUserName">
+                      <property name="placeholderText">
+                        <string>Choose a username</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="label_4">
+                      <property name="text">
+                        <string>Email address</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLineEdit" name="lineEditEmail">
+                      <property name="placeholderText">
+                        <string>Enter your email address</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="label_3">
+                      <property name="text">
+                        <string>Password</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLineEdit" name="lineEditPassword">
+                      <property name="placeholderText">
+                        <string>Choose a password</string>
+                      </property>
+                      <property name="echoMode">
+                        <enum>QLineEdit::EchoMode::Password</enum>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="label_5">
+                      <property name="text">
+                        <string>Are you over 18?</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <layout class="QHBoxLayout" name="ageButtons">
+                      <item>
+                        <widget class="QPushButton" name="YesButton">
+                          <property name="text">
+                            <string>Yes</string>
+                          </property>
+                          <property name="checkable">
+                            <bool>true</bool>
+                          </property>
+                          <property name="autoExclusive">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QPushButton" name="NoButton">
+                          <property name="text">
+                            <string>No</string>
+                          </property>
+                          <property name="checkable">
+                            <bool>true</bool>
+                          </property>
+                          <property name="autoExclusive">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </item>
+                  <item>
+                    <widget class="QPushButton" name="SignUp2">
+                      <property name="text">
+                        <string>Sign Up</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <layout class="QHBoxLayout" name="loginRow">
+                      <item>
+                        <widget class="QLabel" name="label_6">
+                          <property name="text">
+                            <string>Already have an account?</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QPushButton" name="Login2">
+                          <property name="text">
+                            <string>Log In</string>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </item>
+                </layout>
+              </widget>
+            </item>
+            <item>
+              <spacer name="rightSpace">
+                <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                </property>
+                <property name="sizeHint">
+                  <size>
+                    <width>0</width>
+                    <height>0</height>
+                  </size>
+                </property>
+              </spacer>
+            </item>
+          </layout>
+        </item>
+        <item>
+          <spacer name="bottomSpace">
+            <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint">
+              <size>
+                <width>16</width>
+                <height>16</height>
+              </size>
+            </property>
+          </spacer>
+        </item>
+      </layout>
+    </widget>
+  </widget>
+  <resources />
+  <connections />
+</ui>
