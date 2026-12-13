@@ -17,15 +17,15 @@
    </sizepolicy>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>OutView</string>
   </property>
   <property name="styleSheet">
    <string notr="true">/* Main Window */
 
 QMainWindow,
 QWidget {
-    background-color: #111827;
-    color: #F1F5F9;
+    background-color: rgb(25, 21, 31);
+    color: rgb(248, 237, 247);
     font-family: &quot;Segoe UI&quot;;
     font-size: 14px;
 }
@@ -34,16 +34,16 @@ QWidget {
 
 QLabel {
     background-color: transparent;
-    color: #E2E8F0;
+    color: rgb(232, 219, 235);
 }
 
 /* Buttons */
 
 QPushButton,
 QToolButton {
-    background-color: #1E293B;
-    color: #F1F5F9;
-    border: 1px solid #334155;
+    background-color: rgb(42, 32, 51);
+    color: rgb(248, 237, 247);
+    border: 1px solid rgb(68, 54, 78);
     border-radius: 6px;
     padding: 8px 16px;
     font-weight: 500;
@@ -51,25 +51,25 @@ QToolButton {
 
 QPushButton:hover,
 QToolButton:hover {
-    background-color: #334155;
-    border-color: #475569;
+    background-color: rgb(68, 54, 78);
+    border-color: rgb(98, 76, 112);
 }
 
 QPushButton:pressed,
 QToolButton:pressed {
-    background-color: #2563EB;
-    border-color: #3B82F6;
+    background-color: rgb(39, 99, 92);
+    border-color: rgb(121, 216, 192);
 }
 
 QPushButton:checked,
 QToolButton:checked {
-    background-color: #2563EB;
-    border-color: #3B82F6;
+    background-color: rgb(39, 99, 92);
+    border-color: rgb(121, 216, 192);
 }
 
 QPushButton:disabled {
-    background-color: #1E293B;
-    color: #64748B;
+    background-color: rgb(42, 32, 51);
+    color: rgb(172, 151, 182);
 }
 
 /* Text Inputs */
@@ -78,19 +78,19 @@ QLineEdit,
 QTextEdit,
 QPlainTextEdit,
 QTextBrowser {
-    background-color: #1E293B;
-    color: #F1F5F9;
-    border: 1px solid #334155;
+    background-color: rgb(42, 32, 51);
+    color: rgb(248, 237, 247);
+    border: 1px solid rgb(68, 54, 78);
     border-radius: 6px;
     padding: 8px;
-    selection-background-color: #2563EB;
+    selection-background-color: rgb(39, 99, 92);
     selection-color: white;
 }
 
 QLineEdit:focus,
 QTextEdit:focus,
 QPlainTextEdit:focus {
-    border-color: #3B82F6;
+    border-color: rgb(121, 216, 192);
 }
 
 /* List Widgets / Email Lists */
@@ -101,13 +101,13 @@ QTreeWidget,
 QTreeView,
 QTableWidget,
 QTableView {
-    background-color: #172033;
-    alternate-background-color: #1E293B;
-    color: #F1F5F9;
-    border: 1px solid #334155;
+    background-color: rgb(33, 26, 41);
+    alternate-background-color: rgb(42, 32, 51);
+    color: rgb(248, 237, 247);
+    border: 1px solid rgb(68, 54, 78);
     border-radius: 6px;
     outline: none;
-    gridline-color: #334155;
+    gridline-color: rgb(68, 54, 78);
 }
 
 QListWidget::item,
@@ -120,31 +120,35 @@ QTreeView::item {
 QListView::item:hover,
 QTreeView::item:hover,
 QTableView::item:hover {
-    background-color: #334155;
+    background-color: rgb(68, 54, 78);
 }
 
 QListView::item:selected,
 QTreeView::item:selected,
 QTableView::item:selected {
-    background-color: #2563EB;
+    background-color: rgb(39, 99, 92);
     color: white;
 }
 
 /* Table Headers */
 
+QCalendarWidget QTableView::item {
+    border: 1px solid rgb(98, 76, 112);
+}
+
 QHeaderView::section {
-    background-color: #1E293B;
-    color: #CBD5E1;
+    background-color: rgb(42, 32, 51);
+    color: rgb(210, 190, 218);
     padding: 8px;
     border: none;
-    border-bottom: 1px solid #334155;
+    border-bottom: 1px solid rgb(68, 54, 78);
 }
 
 /* Menu Bar */
 
 QMenuBar {
-    background-color: #1E293B;
-    color: #F1F5F9;
+    background-color: rgb(42, 32, 51);
+    color: rgb(248, 237, 247);
     padding: 4px;
 }
 
@@ -155,15 +159,15 @@ QMenuBar::item {
 }
 
 QMenuBar::item:selected {
-    background-color: #334155;
+    background-color: rgb(68, 54, 78);
 }
 
 /* Dropdown Menus */
 
 QMenu {
-    background-color: #1E293B;
-    color: #F1F5F9;
-    border: 1px solid #334155;
+    background-color: rgb(42, 32, 51);
+    color: rgb(248, 237, 247);
+    border: 1px solid rgb(68, 54, 78);
     padding: 4px;
 }
 
@@ -173,19 +177,19 @@ QMenu::item {
 }
 
 QMenu::item:selected {
-    background-color: #2563EB;
+    background-color: rgb(39, 99, 92);
 }
 
 QMenu::separator {
     height: 1px;
-    background-color: #334155;
+    background-color: rgb(68, 54, 78);
     margin: 4px 8px;
 }
 
 /* Toolbars */
 
 QToolBar {
-    background-color: #1E293B;
+    background-color: rgb(42, 32, 51);
     border: none;
     spacing: 6px;
     padding: 6px;
@@ -194,51 +198,51 @@ QToolBar {
 /* Combo Boxes */
 
 QComboBox {
-    background-color: #1E293B;
-    color: #F1F5F9;
-    border: 1px solid #334155;
+    background-color: rgb(42, 32, 51);
+    color: rgb(248, 237, 247);
+    border: 1px solid rgb(68, 54, 78);
     border-radius: 6px;
     padding: 8px;
 }
 
 QComboBox:hover {
-    border-color: #3B82F6;
+    border-color: rgb(121, 216, 192);
 }
 
 QComboBox QAbstractItemView {
-    background-color: #1E293B;
-    color: #F1F5F9;
-    selection-background-color: #2563EB;
+    background-color: rgb(42, 32, 51);
+    color: rgb(248, 237, 247);
+    selection-background-color: rgb(39, 99, 92);
 }
 
 /* Scrollbars */
 
 QScrollBar:vertical {
-    background-color: #111827;
+    background-color: rgb(25, 21, 31);
     width: 10px;
     margin: 0px;
 }
 
 QScrollBar:horizontal {
-    background-color: #111827;
+    background-color: rgb(25, 21, 31);
     height: 10px;
     margin: 0px;
 }
 
 QScrollBar::handle:vertical {
-    background-color: #475569;
+    background-color: rgb(98, 76, 112);
     border-radius: 5px;
     min-height: 30px;
 }
 
 QScrollBar::handle:horizontal {
-    background-color: #475569;
+    background-color: rgb(98, 76, 112);
     border-radius: 5px;
     min-width: 30px;
 }
 
 QScrollBar::handle:hover {
-    background-color: #64748B;
+    background-color: rgb(172, 151, 182);
 }
 
 QScrollBar::add-line,
@@ -255,49 +259,49 @@ QScrollBar::sub-page {
 /* Tabs */
 
 QTabWidget::pane {
-    border: 1px solid #334155;
+    border: 1px solid rgb(68, 54, 78);
     border-radius: 6px;
 }
 
 QTabBar::tab {
-    background-color: #1E293B;
-    color: #94A3B8;
+    background-color: rgb(42, 32, 51);
+    color: rgb(182, 164, 190);
     padding: 10px 20px;
     border-bottom: 2px solid transparent;
 }
 
 QTabBar::tab:selected {
-    color: #F1F5F9;
-    border-bottom: 2px solid #3B82F6;
+    color: rgb(248, 237, 247);
+    border-bottom: 2px solid rgb(121, 216, 192);
 }
 
 QTabBar::tab:hover {
-    background-color: #334155;
+    background-color: rgb(68, 54, 78);
 }
 
 /* Splitters */
 
 QSplitter::handle {
-    background-color: #334155;
+    background-color: rgb(68, 54, 78);
 }
 
 QSplitter::handle:hover {
-    background-color: #3B82F6;
+    background-color: rgb(121, 216, 192);
 }
 
 /* Status Bar */
 
 QStatusBar {
-    background-color: #1E293B;
-    color: #94A3B8;
+    background-color: rgb(42, 32, 51);
+    color: rgb(182, 164, 190);
 }
 
 /* Tooltips */
 
 QToolTip {
-    background-color: #334155;
-    color: #F1F5F9;
-    border: 1px solid #475569;
+    background-color: rgb(68, 54, 78);
+    color: rgb(248, 237, 247);
+    border: 1px solid rgb(98, 76, 112);
     padding: 5px;
 }
 
@@ -305,42 +309,42 @@ QToolTip {
 /* Email Reading Area */
 
 QTextBrowser#EmailContent {
-    background-color: #111827;
-    color: #E2E8F0;
-    border: 1px solid #334155;
+    background-color: rgb(25, 21, 31);
+    color: rgb(232, 219, 235);
+    border: 1px solid rgb(68, 54, 78);
     border-radius: 6px;
     padding: 20px;
     font-size: 15px;
-    selection-background-color: #2563EB;
+    selection-background-color: rgb(39, 99, 92);
 }
 
 QTextBrowser#EmailContent:focus {
-    border-color: #334155;
+    border-color: rgb(68, 54, 78);
 }
 
 QListWidget#EmailList {
-    background-color: #172033;
-    border: 1px solid #334155;
+    background-color: rgb(33, 26, 41);
+    border: 1px solid rgb(68, 54, 78);
     border-radius: 6px;
     outline: none;
     font-size: 14px;
 }
 
 QListWidget#EmailList::item {
-    background-color: #1E293B;
-    color: #F1F5F9;
+    background-color: rgb(42, 32, 51);
+    color: rgb(248, 237, 247);
     padding: 12px;
     margin: 3px;
     border-radius: 5px;
-    border-bottom: 1px solid #334155;
+    border-bottom: 1px solid rgb(68, 54, 78);
 }
 
 QListWidget#EmailList::item:hover {
-    background-color: #334155;
+    background-color: rgb(68, 54, 78);
 }
 
 QListWidget#EmailList::item:selected {
-    background-color: #2563EB;
+    background-color: rgb(39, 99, 92);
     color: white;
 }</string>
   </property>
@@ -379,6 +383,23 @@ QListWidget#EmailList::item:selected {
        <widget class="QPushButton" name="Help_Button">
         <property name="text">
          <string>Help</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="Drafts_Button">
+        <property name="text">
+         <string>Drafts</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="Delete_Email_Button">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="text">
+         <string>Delete Email</string>
         </property>
        </widget>
       </item>
@@ -449,14 +470,7 @@ QListWidget#EmailList::item:selected {
          </widget>
         </item>
         <item>
-         <widget class="QScrollBar" name="verticalScrollBar">
-          <property name="orientation">
-           <enum>Qt::Orientation::Vertical</enum>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QTextBrowser" name="EmailContent"/>
+         <widget class="EmailReadingPane" name="EmailContent"/>
         </item>
        </layout>
       </item>
@@ -490,6 +504,13 @@ QListWidget#EmailList::item:selected {
    </property>
   </action>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>EmailReadingPane</class>
+   <extends>QTextBrowser</extends>
+   <header>emailreadingpane.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

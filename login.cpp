@@ -5,6 +5,7 @@
 #include "signup.h"
 #include "mainwindow.h"
 
+//set up the login form and password field
 Login::Login(SignUp* signupWindow)
     : QMainWindow(signupWindow),
     ui(new Ui::Login),
@@ -13,18 +14,20 @@ Login::Login(SignUp* signupWindow)
     ui->setupUi(this);
     this->setWindowFlag(Qt::Window, true);
 
-    ui->UsernameLineEdit->setPlaceholderText("Enter username");
+    ui->UsernameLineEdit->setPlaceholderText("Enter your email address");
     ui->PasswordLineEdit->setPlaceholderText("Enter password");
 
     ui->PasswordLineEdit->setEchoMode(QLineEdit::Password);
 }
 
+//release the login UI wrapper
 Login::~Login()
 {
     delete ui;
 }
 
 
+//clear the password and return to signup
 void Login::on_pushButtonBack_clicked()
 {
     ui->PasswordLineEdit->clear();
@@ -36,6 +39,7 @@ void Login::on_pushButtonBack_clicked()
 }
 
 
+//sign in and open the user's mail window
 void Login::on_pushButtonLogin_clicked()
 {
     std::string Email = ui->UsernameLineEdit->text().trimmed().toStdString();

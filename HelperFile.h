@@ -15,7 +15,7 @@
 
 #include "picosha2.h" //Sha256 hasher https://github.com/okdshin/PicoSHA2
 
-// this assumes in order pgHostName, pgPort, pgDatabase, pgUser, pgPass
+//this assumes in order pgHostName, pgPort, pgDatabase, pgUser, pgPass
 class Utils {
 private:
     static inline const QString connectionName = "QPSQL";
@@ -23,6 +23,7 @@ private:
 public:
     inline static int currentUserID = -1;
     inline static std::string sessionID = "";
+    //read the database settings and open the shared PostgreSQL connection
     static bool InitSql() {
         std::string pgHostName;
         std::string pgPort;
@@ -30,7 +31,7 @@ public:
         std::string pgUser;
         std::string pgPass;
 
-        std::ifstream file("../../.env"); // put your .env file in same dir as cpp and .h the ../ is required due to build file being being its own entity
+        std::ifstream file("../../.env"); //put your .env file in same dir as cpp and .h the ../ is required due to build file being being its own entity
 
         if (!file.is_open()) {
             std::cerr << "Error: Could not open the file!" << std::endl;
@@ -39,13 +40,13 @@ public:
         std::string line;
         int i = 0;
 
-        // Read line by line until the end of the file (apprently size_t is required cause npos is a massive number)
+        //read line by line until the end of the file (apprently size_t is required cause npos is a massive number)
         while (std::getline(file, line)) {
             size_t pos = line.find('=');
 
             //npos just means not found or no match
             if (pos != std::string::npos) {
-                // Erase from index 0 up to (pos + 1) to include the '=' sign
+                //erase from index 0 up to (pos + 1) to include the '=' sign
                 line.erase(0, pos + 1);
                 if (i == 0) { pgHostName = line; }
                 if (i == 1) { pgPort = line; }
@@ -82,10 +83,12 @@ public:
         return true;
     };
 
+    // Return the shared PostgreSQL connection.
     static QSqlDatabase GetConn() {
         return QSqlDatabase::database(connectionName, false);
     }
 
+    // Close and remove the shared PostgreSQL connection.
     static void Close() {
         if (!QSqlDatabase::contains(connectionName)) {
             return;
@@ -101,6 +104,7 @@ public:
         qDebug() << "PostgreSQL connection closed!";
     }
 
+    //create an account with a salted password hash
     static void CreateProfile(std::string UserName, std::string UserPassword, std::string Email) {
 
         try {
@@ -142,6 +146,7 @@ public:
         }
     }
 
+    // log the database and driver details for a failed SQL operation
     static void PrintSqlError(const QSqlError& error) {
         qDebug() << "PostgreSQL Error:" << error.text();
         qDebug() << "Database Error:" << error.databaseText();
@@ -149,6 +154,7 @@ public:
         qDebug() << "Error Code:" << error.nativeErrorCode();
     }
 
+    // check whether a username already exists, ignoring case
     static bool UsernameChecker(std::string UN) {
 
         std::cout << "in usernameCheck\n";
@@ -187,6 +193,7 @@ public:
         return false; //assuming somthing failed we will return false
     }
 
+    //check whether an email address already exists, ignoring case
     static bool EmailChecker(std::string EM) {
 
         //initlize user and pass
@@ -226,16 +233,7 @@ public:
         return false; //assuming somthing failed we will return false
     }
 
-    /******************************************************************************************************
-         * @brief validates the users login info
-         * @details once called a sql check is peformed user and pass, then it sets sessionID for session
-         * @return void
-         ******************************************************************************************************/
-    /******************************************************************************************************
- * @brief validates the users login info
- * @details once called a sql check is performed on email and pass, then it sets sessionID for session
- * @return bool
- ******************************************************************************************************/
+    //check the credentials and set up the user's session
     static bool Login(std::string Email, std::string UserPassword) {
 
         try {
@@ -341,7 +339,9 @@ public:
         return false;
     }
 
-    static bool SendEmail(std::string Email, std::string Subject, std::string Body) {
+    // Send an email and clear its saved draft in the same transaction.
+    static bool SendEmail(std::string Email, std::string Subject, std::string Body,
+                          const QDate &date = QDate(), int draftID = 0) {
 
         try {
 
@@ -380,9 +380,29 @@ public:
                 return false;
             }
 
+            // Remove the draft only if sending commits.
+            if (draftID != 0) {
+                query.prepare("DELETE FROM public.email_drafts WHERE userid = ? AND draftid = ?");
+                query.addBindValue(Utils::currentUserID);
+                query.addBindValue(draftID);
+                if (!query.exec() || query.numRowsAffected() != 1) {
+                    Utils::PrintSqlError(query.lastError());
+                    query.finish();
+                    db.rollback();
+                    return false;
+                }
+                query.finish();
+            }
+
             //create the message
-            query.prepare("INSERT INTO public.messages (userid, subject, message) "
-                          "VALUES (?, ?, ?) RETURNING messageid");
+            if (date.isValid()) {
+                query.prepare("INSERT INTO public.messages (userid, subject, message, calendar_date) "
+                              "VALUES (?, ?, ?, ?) RETURNING messageid");
+                query.bindValue(3, date);
+            } else {
+                query.prepare("INSERT INTO public.messages (userid, subject, message) "
+                              "VALUES (?, ?, ?) RETURNING messageid");
+            }
 
             query.bindValue(0, Utils::currentUserID);
             query.bindValue(1, QString::fromStdString(Subject));
@@ -436,4 +456,4 @@ public:
         return false;
     }
 
-}; //End of class Utils
+}; //end of class

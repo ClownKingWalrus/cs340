@@ -18,9 +18,9 @@ public:
     ~Login();
 
 private slots:
-
+    //clear the password and return to signup
     void on_pushButtonBack_clicked();
-
+    //sign in and open the user's mail window
     void on_pushButtonLogin_clicked();
 
 private:

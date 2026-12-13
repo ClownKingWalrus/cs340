@@ -5,6 +5,7 @@
 
 #include <QCoreApplication>
 
+//start OutView <our ripoff clone> and manage the database connection for its lifetime
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
@@ -18,7 +19,7 @@ int main(int argc, char *argv[])
 
     window.show();
 
-    // Blocks here while the application is running
+    //blocks here while the application is running
     int result = app.exec();
 
 

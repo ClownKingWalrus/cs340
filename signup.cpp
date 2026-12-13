@@ -6,31 +6,35 @@
 #include <qevent.h>
 #include "login.h"
 
+//builds the for the registration window
 SignUp::SignUp(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::SignUp)
 {
     ui->setupUi(this);
-    resize(1000, 800);
 }
 
+//release the registration UI wrapper
 SignUp::~SignUp()
 {
     delete ui;
 }
 
+//record that the user meets the age requirement
 void SignUp::on_YesButton_clicked()
 {
     this->over18 = true;
 }
 
 
+//record that the user does not meet the age requirement
 void SignUp::on_NoButton_clicked()
 {
     this->over18 = false;
 }
 
 
+//validate the form and try to create the account
 void SignUp::on_SignUp2_clicked()
 {
     if (!this->over18) {
@@ -109,6 +113,7 @@ void SignUp::on_SignUp2_clicked()
     return;
 }
 
+//let the base window handle resizing the signup layout
 void SignUp::resizeEvent(QResizeEvent* event) {
     QMainWindow::resizeEvent(event);
     QSize newSize = event->size();
@@ -118,6 +123,7 @@ void SignUp::resizeEvent(QResizeEvent* event) {
     int newHeight = newSize.height();
 }
 
+//opens or reuses the login window
 void SignUp::on_Login2_clicked()
 {
     if (loginWindow == nullptr)

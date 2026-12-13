@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.17)
 
 project(340_Outlook VERSION 0.1 LANGUAGES CXX)
 
@@ -18,6 +18,13 @@ set(PROJECT_SOURCES
         mainwindow.cpp
         mainwindow.h
         mainwindow.ui
+        emailcalendar.cpp
+        emailcalendar.h
+        emailcomposer.cpp
+        emailreadingpane.cpp
+        emailreadingpane.h
+        wildlifephotos.cpp
+        wildlifephotos.h
         HelperFile.h
         picosha2.h
         email.h
@@ -51,6 +58,7 @@ else()
     endif()
 endif()
 
+target_include_directories(340_Outlook PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(340_Outlook PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 target_link_libraries(340_Outlook PRIVATE Qt6::Sql)
 
@@ -75,10 +83,19 @@ install(TARGETS 340_Outlook
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
+file(GLOB WILDLIFE_PHOTOS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/resources/wildlife/*.jpg")
+
 qt_add_resources(340_Outlook "resources"
+    BIG_RESOURCES
     PREFIX "/"
+    BASE "${CMAKE_CURRENT_SOURCE_DIR}"
     FILES
         resources/img/Cold_Camper.png
+        resources/img/mail-background-acadia.jpg
+        resources/wildlife/photos.json
+        resources/wildlife/facts.json
+        ${WILDLIFE_PHOTOS}
+    OPTIONS --no-compress
 )
 
 if(QT_VERSION_MAJOR EQUAL 6)

@@ -3,6 +3,7 @@
 
 #include <QString>
 #include <QList>
+#include <QDate>
 
 struct Recipient {
     int id;
@@ -16,6 +17,15 @@ struct Email {
     QString subject;
     QString body;
     QList<Recipient> recipients;
+    QDate calendarDate;
+};
+
+struct Draft {
+    int id = 0;
+    QString recipient;
+    QString subject;
+    QString body;
+    QDate date;
 };
 
 #endif // EMAIL_H
